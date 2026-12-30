@@ -1,0 +1,32 @@
+
+rule all:
+    input:
+        "outputs/metrics/test_results.csv",
+        "outputs/metrics/cross_validation_results.csv",
+        "outputs/figures/logistic_regression_confusion_matrix.png",
+        "outputs/figures/decision_tree_confusion_matrix.png",
+        "outputs/figures/random_forest_confusion_matrix.png",
+        "outputs/figures/logistic_regression_balanced_confusion_matrix.png",
+        "outputs/figures/decision_tree_balanced_confusion_matrix.png",
+        "outputs/figures/random_forest_balanced_confusion_matrix.png"
+
+
+rule modeling:
+    input:
+        "data/raw/indian_liver_patient.csv"
+
+    output:
+        "outputs/metrics/test_results.csv",
+        "outputs/metrics/cross_validation_results.csv",
+        "outputs/figures/logistic_regression_confusion_matrix.png",
+        "outputs/figures/decision_tree_confusion_matrix.png",
+        "outputs/figures/random_forest_confusion_matrix.png",
+        "outputs/figures/logistic_regression_balanced_confusion_matrix.png",
+        "outputs/figures/decision_tree_balanced_confusion_matrix.png",
+        "outputs/figures/random_forest_balanced_confusion_matrix.png"
+
+    threads: 2
+
+    shell:
+        "pixi run python scripts/modeling.py"
+
